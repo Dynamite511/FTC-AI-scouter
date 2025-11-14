@@ -1,0 +1,19 @@
+import pyautogui
+import time
+from PIL import ImageGrab
+
+def pixel_matches(x, y, r, g, b, tolerance=0):
+ 
+    img = ImageGrab.grab(bbox=(x, y, x+1, y+1))
+    pixel = img.getpixel((0, 0))
+
+    pr, pg, pb = pixel
+
+    return (abs(pr - r) <= tolerance and
+            abs(pg - g) <= tolerance and
+            abs(pb - b) <= tolerance)
+
+while True:
+    is_running = pixel_matches(961, 931, 1, 1, 1)
+    print(f"the match is {"running and it is A" if is_running else "not running"}")
+    time.sleep(0.1)
